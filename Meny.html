@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirror | Ushqime & Pije</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+            /* Hide default cursor for custom one */
+        }
+
+        :root {
+            --primary-color: #c62828;
+            --secondary-color: #ff9800;
+            --dark-color: #0f0f0f;
+            --light-color: #f9f9f9;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --card-hover: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 10px;
+            height: 10px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor2 {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255, 152, 0, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s, width 0.3s, height 0.3s, background-color 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 152, 0, 0.2);
+            border-color: transparent;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-color);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Layout & Container */
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary-color);
+            opacity: 1;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), var(--dark-color));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover {
+            border-color: var(--primary-color);
+            background: rgba(198, 40, 40, 0.1);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Glass Menu Cards */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: none;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(198, 40, 40, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            cursor: none;
+        }
+
+        .menu-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            background: var(--card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .menu-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover .menu-img {
+            transform: scale(1.1);
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .ingredients {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Drinks Section */
+        .drinks-section {
+            background: linear-gradient(to bottom, var(--dark-color), #1a1a1a);
+        }
+
+        /* About Section Parallax */
+        .about-section {
+            background-color: #151515;
+            overflow: hidden;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .stat-item {
+            display: inline-block;
+            margin-right: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .about-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 20px 20px 0 rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: translate(-10px, -10px);
+            box-shadow: 30px 30px 0 rgba(198, 40, 40, 0.2);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 10001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Utility Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--dark-color);
+                /* Fallback */
+                background-color: #0f0f0f;
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                justify-content: center;
+                z-index: 1000;
+                padding-top: 50px;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+
+            .cursor,
+            .cursor2 {
+                display: none;
+            }
+
+            /* Hide custom cursor on touch devices */
+            * {
+                cursor: auto !important;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Mirror<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Kryesore</a></li>
+                    <li><a href="#food">Ushqimi</a></li>
+                    <li><a href="#drinks">Pijet</a></li>
+                    <li><a href="#about">Rreth Nesh</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Përsosmëria në Kuzhinë</h1>
+            <p>Një simfoni shijesh të krijuara me pasion dhe elegancë.</p>
+            <a href="#food" class="btn hover-trigger">Eksploro Menynë</a>
+        </div>
+    </section>
+
+    <!-- Food Menu -->
+    <section class="section" id="food">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Te Preferuarat</h2>
+                <p>Eksploroni pjatat tona më të pëlqyera</p>
+            </div>
+
+            <div class="menu-categories reveal">
+                <button class="category-btn active hover-trigger" data-category="all">Te Gjitha</button>
+                <button class="category-btn hover-trigger" data-category="appetizer">Paragjellat</button>
+                <button class="category-btn hover-trigger" data-category="main">Pjata Kryesore</button>
+                <button class="category-btn hover-trigger" data-category="dessert">Ëmbëlsirat</button>
+            </div>
+
+            <div class="menu-grid" id="food-menu">
+                <!-- Items loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Drinks Menu -->
+    <section class="section drinks-section" id="drinks">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Pijet Ekskluzive</h2>
+                <p>Kokteile artizanale dhe verëra të zgjedhura</p>
+            </div>
+
+            <div class="menu-categories reveal">
+                <button class="category-btn active hover-trigger" data-category="all">Te Gjitha</button>
+                <button class="category-btn hover-trigger" data-category="cocktail">Kokteile</button>
+                <button class="category-btn hover-trigger" data-category="wine">Verëra</button>
+                <button class="category-btn hover-trigger" data-category="non-alcoholic">Pa Alkool</button>
+            </div>
+
+            <div class="menu-grid" id="drinks-menu">
+                <!-- Items loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <h2>Filozofia e Mirror</h2>
+                    <p>Ne besojmë se ushqimi është më shumë se thjesht lëndë djegëse - është një formë arti. Çdo pjatë
+                        tregon një histori, çdo kafshatë është një kujtim.</p>
+                    <p>Me përbërësit më të freskët lokalë dhe teknikat moderne të gatimit, ne sjellim në tavolinën tuaj
+                        një eksperiencë të paharrueshme.</p>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="5">0</span>
+                            <span class="stat-label">Vite Eksperiencë</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span>
+                            <span class="stat-label">Pjata Unike</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80"
+                        alt="Chef">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column reveal">
+                    <h3>Mirror.</h3>
+                    <p>Ku arti i kuzhinës takon përvoja të paharrueshme.</p>
+                    <div class="social-links">
+                        <a href="#" class="hover-trigger"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover-trigger"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover-trigger"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column reveal">
+                    <h3>Na Kontaktoni</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right:10px; color:var(--primary-color)"></i> Rruga
+                        Shaqir Ingrishta</p>
+                    <p><i class="fas fa-phone" style="margin-right:10px; color:var(--primary-color)"></i> (+383) 44 123
+                        456</p>
+                    <p><i class="fas fa-clock" style="margin-right:10px; color:var(--primary-color)"></i> Hënë - Djelë:
+                        07:00 - 23:00</p>
+                </div>
+
+                <div class="footer-column reveal">
+                    <h3>Rezervime</h3>
+                    <p>Siguroni vendin tuaj për një mbrëmje speciale.</p>
+                    <a href="#" class="btn hover-trigger" style="margin-top:10px">Rezervo Tani</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Mirror Restaurant. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <span class="modal-close hover-trigger">&times;</span>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <div class="modal-body">
+                <h3 class="modal-title" id="modalTitle">Dish Name</h3>
+                <span class="modal-price" id="modalPrice">$00</span>
+                <p id="modalDesc">Dish description goes here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const foodItems = [
+            { id: 1, name: "Gjelle Tradicionale", category: "main", price: 32, ingredients: "Arborio rice, black truffle, Parmesan, white wine", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" },
+            { id: 2, name: "Risoto Deti", category: "appetizer", price: 26, ingredients: "Atlantic scallops, pea puree, pancetta, lemon", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" },
+            { id: 3, name: "Chocolate Soufflé", category: "dessert", price: 18, ingredients: "Dark chocolate, eggs, sugar, vanilla bean", image: "https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" },
+            { id: 4, name: "Wagyu Biftek", category: "main", price: 68, ingredients: "A5 Wagyu, truffle mashed potatoes, asparagus", image: "https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" },
+            { id: 5, name: "Burrata Caprese", category: "appetizer", price: 22, ingredients: "Fresh burrata, heirloom tomatoes, basil pesto", image: "https://images.unsplash.com/photo-1598214886806-c87b84b7078b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2050&q=80" },
+            { id: 6, name: "Matcha Tiramisu", category: "dessert", price: 16, ingredients: "Matcha powder, mascarpone, ladyfingers", image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" }
+        ];
+
+        const drinkItems = [
+            { id: 1, name: "Elderflower Martini", category: "cocktail", price: 16, ingredients: "Gin, St. Germain, lime juice, cucumber", image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" },
+            { id: 2, name: "Barolo 'Riserva'", category: "wine", price: 95, ingredients: "Nebbiolo grapes, aged in oak barrels", image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" },
+            { id: 3, name: "Botanical Garden", category: "non-alcoholic", price: 12, ingredients: "Cucumber, basil, lime, elderflower syrup", image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2064&q=80" },
+            { id: 4, name: "Smoked Old Fashioned", category: "cocktail", price: 18, ingredients: "Bourbon, demerara, aromatic bitters", image: "https://images.unsplash.com/photo-1609951651556-5334e2706168?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" },
+            { id: 5, name: "Sancerre Blanc", category: "wine", price: 65, ingredients: "Sauvignon Blanc, crisp and mineral-forward", image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80" },
+            { id: 6, name: "Ginger Fizz", category: "non-alcoholic", price: 10, ingredients: "Hibiscus tea, ginger syrup, lemon", image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=2157&q=80" }
+        ];
+
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+        const cursor2 = document.querySelector('.cursor2');
+
+        document.addEventListener('mousemove', function (e) {
+            cursor.style.cssText = cursor2.style.cssText = "left: " + e.clientX + "px; top: " + e.clientY + "px;";
+        });
+
+        document.querySelectorAll('.hover-trigger, a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-hover');
+                cursor2.classList.add('cursor-hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-hover');
+                cursor2.classList.remove('cursor-hover');
+            });
+        });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Header Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Menu Rendering
+        function renderMenu(items, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            items.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'menu-item hover-trigger';
+                el.dataset.category = item.category;
+                // Staggered delay for animation
+                el.style.transitionDelay = `${index * 100}ms`;
+                el.innerHTML = `
+                    <div class="menu-img-wrapper">
+                        <img src="${item.image}" alt="${item.name}" class="menu-img">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3>${item.name}</h3>
+                            <span class="price">$${item.price}</span>
+                        </div>
+                        <p class="ingredients">${item.ingredients}</p>
+                    </div>
+                `;
+
+                // Add click event for modal
+                el.addEventListener('click', () => openModal(item));
+
+                container.appendChild(el);
+            });
+        }
+
+        renderMenu(foodItems, 'food-menu');
+        renderMenu(drinkItems, 'drinks-menu');
+
+        // Hamburger Menu Logic
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-links li a").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+
+        // Filtering
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const category = this.dataset.category;
+                const container = this.closest('.section').querySelector('.menu-grid');
+                const isFood = container.id === 'food-menu';
+                const items = isFood ? foodItems : drinkItems;
+
+                // Active state
+                this.parentElement.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Filter
+                const filtered = category === 'all' ? items : items.filter(i => i.category === category);
+                renderMenu(filtered, container.id);
+
+                // Re-trigger animations
+                container.querySelectorAll('.menu-item').forEach(item => {
+                    item.classList.remove('visible');
+                    setTimeout(() => item.classList.add('visible'), 50);
+                });
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('itemModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDesc = document.getElementById('modalDesc');
+        const closeBtn = document.querySelector('.modal-close');
+
+        function openModal(item) {
+            modalImg.src = item.image;
+            modalTitle.textContent = item.name;
+            modalPrice.textContent = `$${item.price}`;
+            modalDesc.textContent = item.ingredients + ". A delicious choice prepared by our best chefs.";
+            modal.classList.add('active');
+        }
+
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        // Scroll Reveal & Stats
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.classList.contains('menu-item')) {
+                        entry.target.classList.add('visible'); // For menu items
+                    }
+                    if (entry.target.classList.contains('about-text')) {
+                        animateStats(); // Trigger stats only once
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal, .menu-item').forEach(el => observer.observe(el));
+
+        // Stats Animation
+        let statsAnimated = false;
+        function animateStats() {
+            if (statsAnimated) return;
+            statsAnimated = true;
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = +stat.dataset.count;
+                const step = target / 50;
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.ceil(current);
+                    }
+                }, 30);
+            });
+        }
+    </script>
+</body>
+
+</html>
